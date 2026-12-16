@@ -46,6 +46,9 @@ let topics = [];
 let activeFilter = "전체";
 let selected = null;
 let activeAge = "twenties";
+let factorySent = false;
+
+const STAGE_LABELS = ["자동 레이더", "뮤즈 보드", "AI 3자 합동 검수", "쇼츠 공장"];
 
 const boardEl = document.getElementById("board");
 const emptyEl = document.getElementById("empty");
@@ -73,12 +76,12 @@ function renderBoard() {
         <span class="badge badge-${escapeHtml(t.category)}">${escapeHtml(t.category)}</span>
         <span class="score">${t.score}<small>점</small></span>
       </div>
-      <h2>${escapeHtml(t.title)}</h2>
+      <h3>${escapeHtml(t.title)}</h3>
       <p class="hook">${escapeHtml(t.hook)}</p>
       <p class="meta"><b>딜레마</b> ${escapeHtml(t.dilemma)}</p>
       <p class="meta"><b>해법 비유</b> ${escapeHtml(t.metaphor)}</p>
       <button class="pick" type="button" data-pick="${escapeHtml(t.id)}">
-        ${selected && selected.id === t.id ? "선택됨 · 아래에서 만들기" : "이 소재로 만들기"}
+        ${selected && selected.id === t.id ? "선택됨 · 작업 중" : "이 소재로 만들기"}
       </button>
     </article>`).join("");
 }
@@ -118,22 +121,85 @@ function buildScript(topic, age) {
   };
 }
 
+function checksDone() {
+  return Array.from(document.querySelectorAll("[data-check]"))
+    .every((box) => box.checked);
+}
+
+function currentStage() {
+  if (!selected) return 1;          // 소재 고르기 = 뮤즈 보드 단계
+  if (!checksDone()) return 2;      // 검수 중
+  return 3;                          // 공장 보내기 준비 완료
+}
+
+function renderPipeline() {
+  const stage = currentStage();
+  document.querySelectorAll("#stages li").forEach((li) => {
+    const idx = Number(li.dataset.stage);
+    const state = li.querySelector(".stage-state");
+    li.classList.toggle("is-done", idx < stage || (factorySent && idx === 3));
+    li.classList.toggle("is-current", idx === stage && !factorySent);
+    state.textContent = factorySent && idx === 3 ? "전송됨"
+      : idx < stage ? "완료"
+      : idx === stage ? (stage === 3 ? "보낼 준비 완료" : "진행 중")
+      : "대기";
+  });
+  document.getElementById("summary-stage").textContent =
+    "현재 단계: " + (factorySent ? "쇼츠 공장 전송됨" : STAGE_LABELS[stage]);
+  document.getElementById("summary-selected").textContent = selected
+    ? "선택됨: " + selected.title + " · " + AGE_LABELS[activeAge]
+    : "선택된 소재 없음";
+  const ready = document.getElementById("ready");
+  const sendBtn = document.getElementById("send-factory");
+  if (!selected) {
+    ready.textContent = "소재를 고르면 검수를 시작할 수 있어요.";
+    ready.classList.remove("is-ready");
+    sendBtn.disabled = true;
+  } else if (!checksDone()) {
+    const left = document.querySelectorAll("[data-check]:not(:checked)").length;
+    ready.textContent = "검수 항목 " + left + "개가 남았어요.";
+    ready.classList.remove("is-ready");
+    sendBtn.disabled = true;
+  } else {
+    ready.textContent = factorySent
+      ? "공장 패키지를 복사했어요. 쇼츠 공장에 붙여넣으면 돼요."
+      : "검수 완료. 공장으로 보낼 준비가 됐어요.";
+    ready.classList.add("is-ready");
+    sendBtn.disabled = false;
+  }
+}
+
 function renderDetail() {
-  if (!selected) { detailEl.hidden = true; return; }
-  detailEl.hidden = false;
-  document.getElementById("detail-title").textContent = selected.title;
-  document.getElementById("detail-meta").textContent =
-    selected.category + " · 추천 " + selected.score + "점 · " + AGE_LABELS[activeAge] + " 스타일";
   document.querySelectorAll(".age-btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.age === activeAge);
   });
+  const copyPromptBtn = document.getElementById("copy-prompt");
+  const copyScriptBtn = document.getElementById("copy-script");
+  if (!selected) {
+    document.getElementById("detail-title").textContent = "아직 선택된 소재가 없어요";
+    document.getElementById("detail-meta").textContent = "소재 레이더에서 소재를 골라주세요.";
+    document.getElementById("prompt").value = "";
+    document.getElementById("script-title").textContent = "대본 틀";
+    document.getElementById("script").innerHTML =
+      "<li><p>소재를 고르면 유아는 반복교육 대본, 그 외 나이대는 60초 심화형 대본 틀이 나와요.</p></li>";
+    copyPromptBtn.disabled = true;
+    copyScriptBtn.disabled = true;
+    renderPipeline();
+    return;
+  }
+  document.getElementById("detail-title").textContent = selected.title;
+  document.getElementById("detail-meta").textContent =
+    selected.category + " · 추천 " + selected.score + "점 · " + AGE_LABELS[activeAge] + " 스타일";
   document.getElementById("prompt").value = buildPrompt(selected, activeAge);
   const script = buildScript(selected, activeAge);
   document.getElementById("script-title").textContent = script.title;
   document.getElementById("script").innerHTML = script.steps.map(
     ([time, line]) => `<li><span class="time">${escapeHtml(time)}</span><p>${escapeHtml(line)}</p></li>`
   ).join("");
+  copyPromptBtn.disabled = false;
+  copyScriptBtn.disabled = false;
   toastEl.textContent = "";
+  renderPipeline();
 }
 
 async function copyText(text, doneMessage) {
@@ -161,15 +227,26 @@ boardEl.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-pick]");
   if (!btn) return;
   selected = topics.find((t) => t.id === btn.dataset.pick) || null;
+  factorySent = false;
+  document.querySelectorAll("[data-check]").forEach((box) => {
+    box.checked = false;
+    box.disabled = !selected;
+  });
+  document.getElementById("factory-toast").textContent = "";
   renderBoard();
   renderDetail();
-  detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (window.innerWidth < 1100) {
+    detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 });
 
 document.getElementById("ages").addEventListener("click", (event) => {
   const btn = event.target.closest("[data-age]");
   if (!btn) return;
   activeAge = btn.dataset.age;
+  factorySent = false;
+  const ageBox = document.querySelector('[data-check="age"]');
+  if (ageBox) ageBox.checked = false;
   renderDetail();
 });
 
@@ -185,6 +262,44 @@ document.getElementById("copy-script").addEventListener("click", () => {
   copyText(text, "대본 틀을 복사했어요.");
 });
 
+document.getElementById("checks").addEventListener("change", () => {
+  factorySent = false;
+  renderPipeline();
+});
+
+document.getElementById("send-factory").addEventListener("click", async () => {
+  if (!selected || !checksDone()) return;
+  const script = buildScript(selected, activeAge);
+  const pkg = [
+    "[쇼츠 공장 패키지]",
+    "소재: " + selected.title,
+    "나이대: " + AGE_LABELS[activeAge],
+    "",
+    "그래픽 프롬프트:",
+    buildPrompt(selected, activeAge),
+    "",
+    script.title + ":",
+    script.steps.map(([time, line]) => time + "\n" + line).join("\n\n"),
+    "",
+    "검수: 사실 확인 / 나이대 적합 / 훅 강도 완료"
+  ].join("\n");
+  try {
+    await navigator.clipboard.writeText(pkg);
+    factorySent = true;
+    document.getElementById("factory-toast").textContent = "공장 패키지를 복사했어요.";
+  } catch (err) {
+    document.getElementById("factory-toast").textContent =
+      "자동 복사가 막혔어요. 프롬프트와 대본을 각각 복사해주세요.";
+  }
+  renderPipeline();
+});
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("ko-KR", {
+    year: "numeric", month: "long", day: "numeric", weekday: "long"
+  });
+renderDetail();
+
 fetch("data/topics.json")
   .then((res) => {
     if (!res.ok) throw new Error("topics.json " + res.status);
@@ -193,8 +308,11 @@ fetch("data/topics.json")
   .then((data) => {
     topics = data.topics || [];
     updatedEl.textContent = data.updated ? data.updated + " 기준 소재" : "";
+    document.getElementById("summary-topics").textContent = "오늘 소재 " + topics.length + "개";
     renderBoard();
+    renderPipeline();
   })
   .catch(() => {
     countEl.textContent = "소재를 불러오지 못했어요. 로컬 서버나 GitHub Pages에서 열어주세요.";
+    document.getElementById("summary-topics").textContent = "소재 불러오기 실패";
   });

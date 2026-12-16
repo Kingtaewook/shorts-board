@@ -3,54 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>오늘의 쇼츠 소재 보드</title>
-<meta name="description" content="과학·공학 쇼츠 소재를 고르면 나이대별 그래픽 프롬프트와 대본 틀이 바로 나오는 보드">
+<title>쇼츠 공장 대시보드</title>
+<meta name="description" content="소재 레이더부터 나이대별 대본·프롬프트, 검수, 쇼츠 공장까지 한 화면에서 보는 대시보드">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <p class="eyebrow">온달ai앱공</p>
-  <h1>오늘의 쇼츠 소재 보드</h1>
-  <p class="sub">소재를 고르면 나이대별 그래픽 프롬프트와 대본 틀이 바로 나와요.</p>
-  <p class="updated" id="updated"></p>
+<header class="topbar">
+  <div class="brand">
+    <p class="eyebrow">온달ai앱공</p>
+    <h1>쇼츠 공장 대시보드</h1>
+  </div>
+  <div class="summary" aria-label="오늘 요약">
+    <span class="chip" id="today"></span>
+    <span class="chip" id="summary-topics">소재 불러오는 중</span>
+    <span class="chip chip-accent" id="summary-selected">선택된 소재 없음</span>
+    <span class="chip" id="summary-stage">현재 단계: 소재 고르기</span>
+  </div>
 </header>
 
-<nav class="filters" aria-label="카테고리 필터">
-  <button class="filter-btn is-active" data-filter="전체" type="button">전체</button>
-  <button class="filter-btn" data-filter="건축" type="button">건축</button>
-  <button class="filter-btn" data-filter="공학" type="button">공학</button>
-  <button class="filter-btn" data-filter="과학" type="button">과학</button>
-</nav>
+<main class="dashboard">
+  <!-- 1. 소재 레이더 -->
+  <section class="panel panel-radar" aria-label="소재 레이더">
+    <div class="panel-head">
+      <h2>소재 레이더</h2>
+      <p class="panel-sub" id="updated">매일 아침 자동 수집</p>
+    </div>
+    <nav class="filters" aria-label="카테고리 필터">
+      <button class="filter-btn is-active" data-filter="전체" type="button">전체</button>
+      <button class="filter-btn" data-filter="건축" type="button">건축</button>
+      <button class="filter-btn" data-filter="공학" type="button">공학</button>
+      <button class="filter-btn" data-filter="과학" type="button">과학</button>
+    </nav>
+    <p class="count" id="count" role="status"></p>
+    <div class="board" id="board"></div>
+    <p class="empty" id="empty" hidden>이 카테고리에는 아직 소재가 없어요.</p>
+  </section>
 
-<p class="count" id="count" role="status"></p>
-<main class="board" id="board"></main>
-<p class="empty" id="empty" hidden>이 카테고리에는 아직 소재가 없어요.</p>
+  <!-- 2. 작업 영역 -->
+  <section class="panel panel-work" id="detail" aria-label="선택한 소재 작업 영역">
+    <div class="panel-head">
+      <h2>뮤즈 보드 작업</h2>
+      <p class="panel-sub" id="detail-meta">왼쪽에서 소재를 골라주세요.</p>
+    </div>
+    <h3 class="work-title" id="detail-title">아직 선택된 소재가 없어요</h3>
 
-<section class="detail" id="detail" hidden aria-live="polite">
-  <h2 id="detail-title"></h2>
-  <p class="detail-meta" id="detail-meta"></p>
+    <h4>나이대 고르기</h4>
+    <div class="ages" id="ages" role="group" aria-label="나이대 선택">
+      <button class="age-btn" data-age="toddler" type="button">유아</button>
+      <button class="age-btn" data-age="teen" type="button">10대</button>
+      <button class="age-btn" data-age="twenties" type="button">20대</button>
+      <button class="age-btn" data-age="thirties" type="button">30대</button>
+      <button class="age-btn" data-age="forties" type="button">40대+</button>
+    </div>
 
-  <h3>나이대 고르기</h3>
-  <div class="ages" id="ages" role="group" aria-label="나이대 선택">
-    <button class="age-btn" data-age="toddler" type="button">유아</button>
-    <button class="age-btn" data-age="teen" type="button">10대</button>
-    <button class="age-btn" data-age="twenties" type="button">20대</button>
-    <button class="age-btn" data-age="thirties" type="button">30대</button>
-    <button class="age-btn" data-age="forties" type="button">40대+</button>
-  </div>
+    <h4>그래픽 프롬프트</h4>
+    <textarea id="prompt" rows="7" readonly placeholder="소재를 고르면 나이대에 맞는 그래픽 프롬프트가 자동으로 완성돼요."></textarea>
+    <button class="primary" id="copy-prompt" type="button" disabled>프롬프트 복사</button>
+    <p class="toast" id="toast" role="status"></p>
 
-  <h3>그래픽 프롬프트</h3>
-  <textarea id="prompt" rows="7" readonly></textarea>
-  <button class="primary" id="copy-prompt" type="button">프롬프트 복사</button>
-  <p class="toast" id="toast" role="status"></p>
+    <h4 id="script-title">대본 틀</h4>
+    <ol class="script" id="script">
+      <li><p>소재를 고르면 유아는 반복교육 대본, 그 외 나이대는 60초 심화형 대본 틀이 나와요.</p></li>
+    </ol>
+    <button class="ghost" id="copy-script" type="button" disabled>대본 틀 복사</button>
+  </section>
 
-  <h3 id="script-title">대본 틀</h3>
-  <ol class="script" id="script"></ol>
-  <button class="ghost" id="copy-script" type="button">대본 틀 복사</button>
-</section>
+  <!-- 3. 파이프라인 상태 -->
+  <aside class="panel panel-pipe" aria-label="파이프라인 상태">
+    <div class="panel-head">
+      <h2>파이프라인</h2>
+      <p class="panel-sub">레이더부터 공장까지 한눈에</p>
+    </div>
+    <ol class="stages" id="stages">
+      <li data-stage="0"><span class="stage-dot"></span><div><b>자동 레이더</b><p>매일 새 소재 수집</p></div><span class="stage-state"></span></li>
+      <li data-stage="1"><span class="stage-dot"></span><div><b>뮤즈 보드</b><p>나이대별 대본·프롬프트</p></div><span class="stage-state"></span></li>
+      <li data-stage="2"><span class="stage-dot"></span><div><b>AI 3자 합동 검수</b><p>사실·나이대·훅 점검</p></div><span class="stage-state"></span></li>
+      <li data-stage="3"><span class="stage-dot"></span><div><b>쇼츠 공장</b><p>영상 제작으로 보내기</p></div><span class="stage-state"></span></li>
+    </ol>
+
+    <h4>검수 체크리스트</h4>
+    <div class="checks" id="checks">
+      <label><input type="checkbox" data-check="fact" disabled> 사실 확인</label>
+      <label><input type="checkbox" data-check="age" disabled> 나이대 적합</label>
+      <label><input type="checkbox" data-check="hook" disabled> 훅 강도</label>
+    </div>
+    <p class="ready" id="ready" role="status">소재를 고르면 검수를 시작할 수 있어요.</p>
+    <button class="factory" id="send-factory" type="button" disabled>공장 보내기 패키지 복사</button>
+    <p class="toast" id="factory-toast" role="status"></p>
+  </aside>
+</main>
 
 <footer>
-  <p>매일 아침 자동 수집 예정 · 서버비 0원 · 온달ai앱공</p>
+  <p>자동 레이더 → 뮤즈 보드 → AI 3자 합동 검수 → 쇼츠 공장 · 서버비 0원 · 온달ai앱공</p>
 </footer>
 
 <script src="app.js"></script>
