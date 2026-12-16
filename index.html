@@ -117,6 +117,20 @@
     </div>
     <p class="toast" id="request-toast" role="status"></p>
   </section>
+
+  <!-- 5. 실행 결과 -->
+  <section class="panel panel-results" aria-label="뮤즈 실행 결과">
+    <div class="panel-head">
+      <h2>실행 결과</h2>
+      <p class="panel-sub">요청한 일이 어디까지 됐는지 여기서 봐요</p>
+    </div>
+    <div class="results-bar">
+      <p class="count" id="results-status" role="status">요청 목록을 불러오는 중이에요.</p>
+      <button class="ghost refresh-btn" id="refresh-results" type="button">새로고침</button>
+    </div>
+    <ul class="results" id="results"></ul>
+    <p class="empty" id="results-empty" hidden>아직 실행 요청이 없어요. 위에서 첫 요청을 보내보세요.</p>
+  </section>
 </main>
 
 <footer>

@@ -370,6 +370,60 @@ document.getElementById("copy-pickle").addEventListener("click", async () => {
   }
 });
 
+const resultsEl = document.getElementById("results");
+const resultsStatusEl = document.getElementById("results-status");
+const resultsEmptyEl = document.getElementById("results-empty");
+const refreshResultsBtn = document.getElementById("refresh-results");
+
+function formatIssueDate(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("ko-KR", {
+    month: "long", day: "numeric", weekday: "short"
+  }) + " " + date.toLocaleTimeString("ko-KR", {
+    hour: "numeric", minute: "2-digit"
+  });
+}
+
+async function loadResults() {
+  refreshResultsBtn.disabled = true;
+  resultsStatusEl.textContent = "요청 목록을 불러오는 중이에요.";
+  try {
+    const url = "https://api.github.com/repos/Kingtaewook/shorts-board/issues" +
+      "?labels=muse-request&state=all&sort=created&direction=desc&per_page=10";
+    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error("GitHub API " + res.status);
+    const issues = (await res.json())
+      .filter((issue) => !issue.pull_request)
+      .slice(0, 10);
+    resultsEmptyEl.hidden = issues.length > 0;
+    resultsEl.innerHTML = issues.map((issue) => {
+      const done = issue.state === "closed";
+      return `<li class="result-item">
+        <span class="result-badge ${done ? "is-done" : "is-waiting"}">${done ? "완료" : "대기 중"}</span>
+        <div class="result-main">
+          <a class="result-title" href="${escapeHtml(issue.html_url)}" target="_blank" rel="noopener">${escapeHtml(issue.title)}</a>
+          <p class="result-date">${escapeHtml(formatIssueDate(issue.created_at))} 요청${done && issue.closed_at ? " · " + escapeHtml(formatIssueDate(issue.closed_at)) + " 완료" : ""}</p>
+        </div>
+      </li>`;
+    }).join("");
+    const waiting = issues.filter((issue) => issue.state === "open").length;
+    resultsStatusEl.textContent = issues.length === 0
+      ? "아직 요청이 없어요."
+      : "최근 요청 " + issues.length + "개 · 대기 중 " + waiting + "개 · 완료 " + (issues.length - waiting) + "개";
+  } catch (err) {
+    resultsEl.innerHTML = "";
+    resultsEmptyEl.hidden = true;
+    resultsStatusEl.textContent =
+      "요청 목록을 불러오지 못했어요. 잠시 뒤 새로고침을 눌러주세요.";
+  } finally {
+    refreshResultsBtn.disabled = false;
+  }
+}
+
+refreshResultsBtn.addEventListener("click", loadResults);
+loadResults();
+
 document.getElementById("today").textContent =
   new Date().toLocaleDateString("ko-KR", {
     year: "numeric", month: "long", day: "numeric", weekday: "long"
