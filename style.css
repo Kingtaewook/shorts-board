@@ -1,0 +1,74 @@
+:root{
+  --bg:#fff7f0; --card:#ffffff; --ink:#2f2a3a; --muted:#7a738c;
+  --pink:#ffd9e3; --blue:#d3e7ff; --mint:#d2f2e2; --yellow:#ffe9b8; --purple:#e4dcff;
+  --accent:#ff7a59; --accent-dark:#e85d3d; --radius:20px;
+  --shadow:0 6px 20px rgba(90,70,120,.10);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{
+  margin:0; padding:0 16px 48px; background:linear-gradient(180deg,#fff1e6,#f3efff 55%,#eef7ff);
+  color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.55; user-select:none; -webkit-user-select:none;
+}
+textarea{user-select:text; -webkit-user-select:text}
+.hero{max-width:880px;margin:0 auto;padding:36px 4px 8px;text-align:center}
+.eyebrow{margin:0;color:var(--accent-dark);font-weight:800;letter-spacing:.12em;font-size:.82rem}
+.hero h1{margin:6px 0 8px;font-size:clamp(1.7rem,6vw,2.6rem);letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted)}
+.updated{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.filters{max-width:880px;margin:22px auto 6px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.filter-btn,.age-btn{
+  border:2px solid transparent;background:#fff;color:var(--ink);border-radius:999px;
+  padding:10px 20px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);
+}
+.filter-btn.is-active{background:var(--ink);color:#fff}
+.age-btn.is-active{background:var(--accent);color:#fff}
+.count{max-width:880px;margin:10px auto 0;text-align:center;color:var(--muted);font-size:.92rem}
+.board{max-width:880px;margin:16px auto 0;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.board{grid-template-columns:1fr 1fr}}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+  border:3px solid transparent;display:flex;flex-direction:column;gap:10px;
+}
+.card.is-selected{border-color:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:800}
+.badge-건축{background:var(--pink)} .badge-공학{background:var(--blue)} .badge-과학{background:var(--mint)}
+.score{font-weight:900;color:var(--accent-dark)}
+.score small{color:var(--muted);font-weight:600}
+.card h2{margin:0;font-size:1.22rem;letter-spacing:-.01em}
+.hook{margin:0;font-weight:700}
+.meta{margin:0;color:var(--muted);font-size:.94rem}
+.meta b{color:var(--ink)}
+.pick{
+  margin-top:auto;border:0;border-radius:14px;padding:14px;font-size:1rem;font-weight:800;
+  background:var(--accent);color:#fff;cursor:pointer;
+}
+.pick:active{background:var(--accent-dark)}
+.card.is-selected .pick{background:var(--ink)}
+.empty{max-width:880px;margin:32px auto;text-align:center;color:var(--muted)}
+.detail{
+  max-width:880px;margin:28px auto 0;background:#fff;border-radius:var(--radius);
+  padding:24px 20px;box-shadow:var(--shadow);
+}
+.detail h2{margin:0 0 4px;font-size:1.4rem}
+.detail-meta{margin:0 0 8px;color:var(--muted)}
+.detail h3{margin:22px 0 10px;font-size:1.02rem}
+.ages{display:flex;gap:8px;flex-wrap:wrap}
+.age-btn{padding:10px 18px}
+textarea{
+  width:100%;border:2px solid var(--purple);border-radius:14px;padding:14px;
+  font:inherit;font-size:.95rem;background:#fbfaff;color:var(--ink);resize:vertical;
+}
+.primary,.ghost{
+  width:100%;margin-top:10px;border-radius:14px;padding:14px;font-size:1rem;font-weight:800;cursor:pointer;
+}
+.primary{border:0;background:var(--accent);color:#fff}
+.ghost{border:2px solid var(--purple);background:#fff;color:var(--ink)}
+.toast{min-height:1.4em;margin:8px 0 0;text-align:center;color:var(--accent-dark);font-weight:700}
+.script{margin:0;padding-left:22px;display:grid;gap:10px}
+.script li{background:#fffaf3;border-radius:12px;padding:12px 14px}
+.script .time{font-weight:900;color:var(--accent-dark)}
+.script p{margin:2px 0 0}
+footer{max-width:880px;margin:36px auto 0;text-align:center;color:var(--muted);font-size:.88rem}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}

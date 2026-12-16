@@ -1,0 +1,133 @@
+{
+  "topics": [
+    {
+      "category": "건축",
+      "date": "2026-12-17",
+      "dilemma": "단단하면 부러지고, 흔들리면 무너진다",
+      "hook": "건물 안에 거대한 금색 추 하나가 흔들리며 건물을 지킨다",
+      "id": "2026-12-17-taipei101",
+      "metaphor": "줄타기 곡예사의 장대",
+      "object_en": "giant golden pendulum damper ball inside the tower",
+      "score": 94,
+      "source_url": "",
+      "status": "new",
+      "subject_en": "Taipei 101 skyscraper resisting an earthquake",
+      "title": "타이베이 101은 지진을 어떻게 버틸까",
+      "toddler": {
+        "action": "금색 공이 똑딱똑딱. 우리도 똑딱똑딱",
+        "core": "공이 흔들리면, 집은 안 넘어져요",
+        "learn": "흔들흔들, 똑딱똑딱, 금색, 하나·둘",
+        "name": "높은 집",
+        "sound": "땅이 흔들흔들"
+      }
+    },
+    {
+      "category": "건축",
+      "date": "2026-12-17",
+      "dilemma": "돌은 너무 무겁고, 모래는 너무 푹푹 빠진다",
+      "hook": "수 톤짜리 돌을 크레인 없이 사막 위로 끌고 갔다",
+      "id": "2026-12-17-pyramid",
+      "metaphor": "젖은 모래 위 썰매",
+      "object_en": "huge stone block on a wooden sled sliding over wet sand",
+      "score": 91,
+      "source_url": "",
+      "status": "new",
+      "subject_en": "ancient Egyptian workers moving a giant stone block toward a pyramid",
+      "title": "피라미드 돌은 어떻게 옮겼을까",
+      "toddler": {
+        "action": "물을 뿌리고 쭉 밀어요. 하나, 둘, 하나, 둘",
+        "core": "모래가 젖으면, 돌이 쭉 미끄러져요",
+        "learn": "끙끙, 쭉쭉, 젖은 모래, 하나·둘",
+        "name": "큰 돌",
+        "sound": "돌이 끙끙, 쭉쭉"
+      }
+    },
+    {
+      "category": "공학",
+      "date": "2026-12-17",
+      "dilemma": "빠르게 떨어지는 상자를, 다치지 않게 멈춰야 한다",
+      "hook": "줄이 끊어지는 순간, 발톱 같은 장치가 레일을 꽉 문다",
+      "id": "2026-12-17-elevator",
+      "metaphor": "미끄러질 때 땅을 움켜쥐는 발톱",
+      "object_en": "claw-like safety brake mechanism clamping a steel rail",
+      "score": 89,
+      "source_url": "",
+      "status": "new",
+      "subject_en": "elevator safety brake gripping the guide rail inside a shaft",
+      "title": "엘리베이터 줄이 끊어지면 어떻게 될까",
+      "toddler": {
+        "action": "꽉 잡아요, 꽉꽉. 하나, 둘, 셋",
+        "core": "꽉 잡으면, 안전하게 멈춰요",
+        "learn": "둥실둥실, 꽉꽉, 멈춰요, 하나·둘·셋",
+        "name": "엘리베이터",
+        "sound": "위아래로 둥실둥실"
+      }
+    },
+    {
+      "category": "공학",
+      "date": "2026-12-17",
+      "dilemma": "창문은 크게 보고 싶고, 몸통은 압력을 버텨야 한다",
+      "hook": "네모 창문 모서리에 힘이 몰려 비행기가 갈라진 적이 있다",
+      "id": "2026-12-17-airplane-window",
+      "metaphor": "종이 모서리부터 찢어지는 것",
+      "object_en": "round airplane window with soft curved corners",
+      "score": 92,
+      "source_url": "",
+      "status": "new",
+      "subject_en": "airplane fuselage with round windows flying above clouds",
+      "title": "비행기 창문은 왜 둥글까",
+      "toddler": {
+        "action": "동그라미를 그려요. 빙글빙글, 빙글빙글",
+        "core": "창문이 동그라미면, 튼튼해요",
+        "learn": "슝슝, 빙글빙글, 동그라미",
+        "name": "비행기",
+        "sound": "하늘을 슝슝 날아요"
+      }
+    },
+    {
+      "category": "건축",
+      "date": "2026-12-17",
+      "dilemma": "딱 붙여 만들면 더운 날 부풀어 갈라진다",
+      "hook": "다리는 여름에 늘어나고 겨울에 줄어드는, 숨 쉬는 구조물이다",
+      "id": "2026-12-17-bridge-joint",
+      "metaphor": "꽉 끼는 옷 대신 여유 있는 옷",
+      "object_en": "metal expansion joint with comb-like teeth across the bridge deck",
+      "score": 85,
+      "source_url": "",
+      "status": "new",
+      "subject_en": "long bridge with expansion joints on a sunny day",
+      "title": "다리 위 쇠줄무늬는 왜 있을까",
+      "toddler": {
+        "action": "늘어났다, 줄어들었다. 하나, 둘",
+        "core": "틈이 있으면, 다리가 숨을 쉬어요",
+        "learn": "덜컹덜컹, 늘어나요, 줄어들어요",
+        "name": "긴 다리",
+        "sound": "덜컹덜컹 지나가요"
+      }
+    },
+    {
+      "category": "과학",
+      "date": "2026-12-17",
+      "dilemma": "음식은 데워야 하는데, 금속은 파도를 튕겨낸다",
+      "hook": "보이지 않는 파도가 금속 모서리에 전기를 몰아넣는다",
+      "id": "2026-12-17-microwave-metal",
+      "metaphor": "좁은 골목에 몰리는 사람들",
+      "object_en": "metal fork with small electric sparks at its sharp tips",
+      "score": 88,
+      "source_url": "",
+      "status": "new",
+      "subject_en": "microwave oven with tiny sparks around a metal fork, seen safely from outside",
+      "title": "전자레인지에 금속을 넣으면 왜 불꽃이 튈까",
+      "toddler": {
+        "action": "따뜻해져요, 김이 모락모락",
+        "core": "금속은 넣지 않아요. 약속해요",
+        "learn": "빙글빙글, 모락모락, 따뜻해요",
+        "name": "전자레인지",
+        "sound": "음식이 빙글빙글 돌아요"
+      },
+      "toddler_subject_en": "friendly microwave oven warming a bowl of soup",
+      "toddler_object_en": "round bowl of warm soup with gentle steam swirls"
+    }
+  ],
+  "updated": "2026-12-17"
+}

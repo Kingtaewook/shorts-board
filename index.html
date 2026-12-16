@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 쇼츠 소재 보드</title>
+<meta name="description" content="과학·공학 쇼츠 소재를 고르면 나이대별 그래픽 프롬프트와 대본 틀이 바로 나오는 보드">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">온달ai앱공</p>
+  <h1>오늘의 쇼츠 소재 보드</h1>
+  <p class="sub">소재를 고르면 나이대별 그래픽 프롬프트와 대본 틀이 바로 나와요.</p>
+  <p class="updated" id="updated"></p>
+</header>
+
+<nav class="filters" aria-label="카테고리 필터">
+  <button class="filter-btn is-active" data-filter="전체" type="button">전체</button>
+  <button class="filter-btn" data-filter="건축" type="button">건축</button>
+  <button class="filter-btn" data-filter="공학" type="button">공학</button>
+  <button class="filter-btn" data-filter="과학" type="button">과학</button>
+</nav>
+
+<p class="count" id="count" role="status"></p>
+<main class="board" id="board"></main>
+<p class="empty" id="empty" hidden>이 카테고리에는 아직 소재가 없어요.</p>
+
+<section class="detail" id="detail" hidden aria-live="polite">
+  <h2 id="detail-title"></h2>
+  <p class="detail-meta" id="detail-meta"></p>
+
+  <h3>나이대 고르기</h3>
+  <div class="ages" id="ages" role="group" aria-label="나이대 선택">
+    <button class="age-btn" data-age="toddler" type="button">유아</button>
+    <button class="age-btn" data-age="teen" type="button">10대</button>
+    <button class="age-btn" data-age="twenties" type="button">20대</button>
+    <button class="age-btn" data-age="thirties" type="button">30대</button>
+    <button class="age-btn" data-age="forties" type="button">40대+</button>
+  </div>
+
+  <h3>그래픽 프롬프트</h3>
+  <textarea id="prompt" rows="7" readonly></textarea>
+  <button class="primary" id="copy-prompt" type="button">프롬프트 복사</button>
+  <p class="toast" id="toast" role="status"></p>
+
+  <h3 id="script-title">대본 틀</h3>
+  <ol class="script" id="script"></ol>
+  <button class="ghost" id="copy-script" type="button">대본 틀 복사</button>
+</section>
+
+<footer>
+  <p>매일 아침 자동 수집 예정 · 서버비 0원 · 온달ai앱공</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
