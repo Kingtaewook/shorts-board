@@ -47,6 +47,7 @@ let activeFilter = "전체";
 let selected = null;
 let activeAge = "twenties";
 let factorySent = false;
+let activeRequest = "대본 완성하기";
 
 const STAGE_LABELS = ["자동 레이더", "뮤즈 보드", "AI 3자 합동 검수", "쇼츠 공장"];
 
@@ -292,6 +293,81 @@ document.getElementById("send-factory").addEventListener("click", async () => {
       "자동 복사가 막혔어요. 프롬프트와 대본을 각각 복사해주세요.";
   }
   renderPipeline();
+});
+
+function buildRequest() {
+  const note = document.getElementById("request-note").value.trim();
+  const ageLabel = AGE_LABELS[activeAge];
+  const title = selected
+    ? "[뮤즈 요청] " + activeRequest + " - " + selected.title + " (" + ageLabel + ")"
+    : "[뮤즈 요청] " + activeRequest + " - 자유 요청 (" + ageLabel + ")";
+  const lines = [
+    "## 요청",
+    activeRequest,
+    "",
+    "## 하고 싶은 말",
+    note || "(없음)",
+    "",
+    "## 나이대",
+    ageLabel
+  ];
+  if (selected) {
+    const script = buildScript(selected, activeAge);
+    lines.push(
+      "",
+      "## 선택한 소재",
+      "- 제목: " + selected.title,
+      "- 카테고리: " + selected.category + " · 추천 " + selected.score + "점",
+      "- 훅: " + selected.hook,
+      "- 딜레마: " + selected.dilemma,
+      "- 해법 비유: " + selected.metaphor,
+      "",
+      "## 그래픽 프롬프트",
+      "```text",
+      buildPrompt(selected, activeAge),
+      "```",
+      "",
+      "## " + script.title,
+      script.steps.map(([time, line]) => "- **" + time + "** " + line).join("\n")
+    );
+  } else {
+    lines.push("", "## 선택한 소재", "(소재 미선택 — 자유 요청)");
+  }
+  lines.push("", "---", "쇼츠 공장 대시보드에서 보낸 실행 요청입니다. 검수가 아니라 실행해주세요.");
+  return { title, body: lines.join("\n") };
+}
+
+document.getElementById("request-types").addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-request]");
+  if (!btn) return;
+  activeRequest = btn.dataset.request;
+  document.querySelectorAll(".request-btn").forEach((b) =>
+    b.classList.toggle("is-active", b === btn));
+});
+
+document.getElementById("send-muse").addEventListener("click", () => {
+  const { title, body } = buildRequest();
+  const url = "https://github.com/Kingtaewook/shorts-board/issues/new" +
+    "?title=" + encodeURIComponent(title) +
+    "&body=" + encodeURIComponent(body) +
+    "&labels=" + encodeURIComponent("muse-request");
+  window.open(url, "_blank", "noopener");
+  document.getElementById("request-toast").textContent =
+    "GitHub 이슈 작성 화면을 열었어요. 제출만 누르면 뮤즈가 실행해요.";
+});
+
+document.getElementById("copy-pickle").addEventListener("click", async () => {
+  const { title, body } = buildRequest();
+  const toast = document.getElementById("request-toast");
+  try {
+    await navigator.clipboard.writeText(title + "\n\n" + body);
+    toast.textContent = "피클용으로 복사했어요. 피클에 붙여넣으면 돼요.";
+  } catch (err) {
+    const area = document.getElementById("request-note");
+    area.focus();
+    area.select();
+    toast.textContent = "자동 복사가 막혔어요. 뮤즈 실행 요청으로 보내주세요.";
+  }
 });
 
 document.getElementById("today").textContent =

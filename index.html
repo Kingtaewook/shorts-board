@@ -91,6 +91,32 @@
     <button class="factory" id="send-factory" type="button" disabled>공장 보내기 패키지 복사</button>
     <p class="toast" id="factory-toast" role="status"></p>
   </aside>
+
+  <!-- 4. 뮤즈 실행 요청 -->
+  <section class="panel panel-request" aria-label="뮤즈 실행 요청">
+    <div class="panel-head">
+      <h2>뮤즈 실행 요청</h2>
+      <p class="panel-sub">검수가 아니라, 요청하면 바로 실행해요</p>
+    </div>
+
+    <h4>요청 종류</h4>
+    <div class="request-types" id="request-types" role="group" aria-label="요청 종류 선택">
+      <button class="request-btn is-active" data-request="대본 완성하기" type="button">대본 완성하기</button>
+      <button class="request-btn" data-request="그래픽 만들기" type="button">그래픽 만들기</button>
+      <button class="request-btn" data-request="영상까지 만들기" type="button">영상까지 만들기</button>
+      <button class="request-btn" data-request="소재 더 찾기" type="button">소재 더 찾기</button>
+      <button class="request-btn" data-request="자유 요청" type="button">자유 요청</button>
+    </div>
+
+    <h4>하고 싶은 말</h4>
+    <textarea id="request-note" rows="4" placeholder="자유롭게 적어주세요. 소재를 고르지 않아도 자유 요청은 보낼 수 있어요."></textarea>
+
+    <div class="request-actions">
+      <button class="primary" id="send-muse" type="button">뮤즈에게 실행 요청</button>
+      <button class="ghost" id="copy-pickle" type="button">피클용 복사</button>
+    </div>
+    <p class="toast" id="request-toast" role="status"></p>
+  </section>
 </main>
 
 <footer>
