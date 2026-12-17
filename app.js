@@ -446,3 +446,60 @@ fetch("data/topics.json")
     countEl.textContent = "소재를 불러오지 못했어요. 로컬 서버나 GitHub Pages에서 열어주세요.";
     document.getElementById("summary-topics").textContent = "소재 불러오기 실패";
   });
+
+/* PWA: 앱 설치 */
+(function setupInstall() {
+  const installBtn = document.getElementById("install-app");
+  const guide = document.getElementById("install-guide");
+  if (!installBtn || !guide) return;
+
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  if (isStandalone) return; // 이미 앱으로 실행 중
+
+  const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent) ||
+    (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.hidden = false;
+  });
+
+  if (isIos) {
+    // iOS 사파리는 설치 프롬프트가 없어 안내 문구로 대신한다
+    installBtn.hidden = false;
+  }
+
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice.outcome === "accepted") {
+        installBtn.hidden = true;
+        guide.hidden = true;
+      }
+      return;
+    }
+    guide.textContent = isIos
+      ? "사파리 아래 공유 버튼을 누르고 '홈 화면에 추가'를 선택하면 앱처럼 설치돼요."
+      : "브라우저 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하면 앱처럼 설치돼요.";
+    guide.hidden = false;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installBtn.hidden = true;
+    guide.hidden = true;
+    deferredPrompt = null;
+  });
+})();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {
+      // 서비스 워커가 막혀도 대시보드 자체는 그대로 동작한다
+    });
+  });
+}

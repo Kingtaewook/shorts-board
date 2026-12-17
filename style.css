@@ -25,6 +25,12 @@ textarea{user-select:text; -webkit-user-select:text}
   box-shadow:var(--shadow);color:var(--muted);
 }
 .chip-accent{color:var(--accent-dark)}
+.install-btn{border:0;background:var(--accent);color:#fff;cursor:pointer;font-family:inherit}
+.install-btn:active{background:var(--accent-dark)}
+.install-guide{
+  flex-basis:100%;margin:0;background:#fff;border-radius:14px;padding:12px 16px;
+  box-shadow:var(--shadow);font-weight:700;color:var(--accent-dark);
+}
 
 /* 대시보드 그리드: 모바일 1열, 데스크톱 3열 */
 .dashboard{

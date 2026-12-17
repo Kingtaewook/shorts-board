@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>쇼츠 공장 대시보드</title>
 <meta name="description" content="소재 레이더부터 나이대별 대본·프롬프트, 검수, 쇼츠 공장까지 한 화면에서 보는 대시보드">
+<meta name="theme-color" content="#ff7a59">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="쇼츠공장">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +26,9 @@
     <span class="chip" id="summary-topics">소재 불러오는 중</span>
     <span class="chip chip-accent" id="summary-selected">선택된 소재 없음</span>
     <span class="chip" id="summary-stage">현재 단계: 소재 고르기</span>
+    <button class="chip install-btn" id="install-app" type="button" hidden>앱으로 설치</button>
   </div>
+  <p class="install-guide" id="install-guide" role="status" hidden></p>
 </header>
 
 <main class="dashboard">
